@@ -24,16 +24,22 @@ kara shimeshi(seisu masu){
 kara gamen_kesu(kara) {
     u16 kuuhaku = ((u16)genzai_iro << 8) | ' ';
     seisu i;
+    seisu s;
 
     kurikaesu (i = joubu_obi * VGA_HABA; i < VGA_HABA * VGA_TAKASA; i++) {
         VGA[i] = kuuhaku;
     }
 
     moshi (joubu_obi == 1) {
-        mado(0, 0, VGA_HABA, 0x70); //this is top bar. even c is japanese, why am i speaking enlgish? dinna question me
+        kurikaesu (i = 0; i < VGA_HABA; i += 2) {
+            mado(0, i, 1, 0xD0);
+        }
+
+        kurikaesu (s = 79; s >= 0; s -= 2) {
+            mado(0, s, 1, 0x10); //this is top bar. even c is japanese, why am i speaking enlgish? dinna question me
+        }
     }
 
-    //mado(VGA_TAKASA - 1, 0, VGA_HABA, 0x70);
     kaku_ichi(VGA_TAKASA - 1, 0, "fukios>", genzai_iro);
 
     gyou = joubu_obi; //idk how is working but its working. so, dinna touch it.

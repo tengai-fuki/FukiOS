@@ -1,3 +1,2 @@
 u8 kii_yomu(kara);
 moji kii_henkan(u8 kod);
-kara kenban(kara);

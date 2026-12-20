@@ -1,0 +1,9 @@
+#moshimiteigi TANMATSU_H
+#teigi TANMATSU_H
+
+kara tanmatsu(kara);
+kara meirei_jikkou(teisu moji *bun);
+seisu onaji(teisu moji *a, teisu moji *b);
+seisu hajime(teisu moji *bun, teisu moji *mae);
+
+#owari

@@ -1,0 +1,11 @@
+#moshimiteigi SHIKI_H
+#teigi SHIKI_H
+
+kara shiki_kesu(teisu moji *hikisuu);
+kara shiki_kodama(teisu moji *hikisuu);
+kara shiki_saikidou(teisu moji *hikisuu);
+kara shiki_heisa(teisu moji *hikisuu);
+kara shiki_cpu(teisu moji *hikisuu);
+kara shiki_miru(teisu moji *hikisuu);
+
+#owari

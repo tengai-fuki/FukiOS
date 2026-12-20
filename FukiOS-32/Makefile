@@ -1,7 +1,9 @@
 SEKTOR = 64
 GOMIBA  = gomiba
 TARGET = fukios.bin
-OBJ    = $(GOMIBA)/boot.o $(GOMIBA)/kakushin.o $(GOMIBA)/gamen.o $(GOMIBA)/kenban.o
+SHIKI_SRC = $(wildcard shiki/*.fpp)
+SHIKI_OBJ = $(patsubst shiki/%.fpp,$(GOMIBA)/shiki/%.o,$(SHIKI_SRC))
+OBJ       = $(GOMIBA)/boot.o $(GOMIBA)/kakushin.o $(GOMIBA)/gamen.o $(GOMIBA)/kenban.o $(GOMIBA)/tanmatsu.o $(SHIKI_OBJ)
 
 .PHONY: all unten
 
@@ -26,6 +28,10 @@ $(GOMIBA)/boot.o: bootloader/boot.asm
 
 $(GOMIBA)/%.o: kakushin/%.fpp kumikomi/*.fph
 	@mkdir -p $(GOMIBA)
+	tfc -m32 -Ikumikomi -c $< -o $@
+
+$(GOMIBA)/shiki/%.o: shiki/%.fpp kumikomi/*.fph
+	@mkdir -p $(GOMIBA)/shiki
 	tfc -m32 -Ikumikomi -c $< -o $@
 
 #-----------------------------------------------------------------------------------------------
