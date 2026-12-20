@@ -1,0 +1,6 @@
+gomiba/
+fukios.bin
+a.out
+*.o
+*.bin
+*.elf

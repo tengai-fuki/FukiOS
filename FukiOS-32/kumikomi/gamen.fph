@@ -1,0 +1,21 @@
+#moshimiteigi GAMEN_H
+
+katateigi fugonashi moji  u8;
+katateigi fugonashi mijikai  u16;
+
+#teigi VGA_BANCHI 0xB8000
+#teigi VGA_HABA 80
+#teigi VGA_TAKASA 25
+#teigi VGA ((kihatsu u16 *) VGA_BANCHI)
+
+__attribute__((weak)) u8 genzai_iro = 0x0D;
+u8 ireru(u16 kuchi);
+kara gamen_kesu(kara);
+kara gamen_okuru(kara);
+kara hitomoji_kesu(kara);
+kara kaku(teisu moji *bun);
+kara outb(u16 port, u8 data);
+kara mado(seisu gyou, seisu retsu, seisu haba, u8 iro);
+kara kaku_ichi(seisu gyou, seisu retsu, teisu moji *bun, u8 iro);
+
+#owari
