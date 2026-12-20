@@ -34,7 +34,7 @@ kara gamen_kesu(kara) {
     }
 
     //mado(VGA_TAKASA - 1, 0, VGA_HABA, 0x70);
-    kaku_ichi(VGA_TAKASA - 1, 0, "fukios> ", genzai_iro);
+    kaku_ichi(VGA_TAKASA - 1, 0, "fukios>", genzai_iro);
 
     gyou = joubu_obi; //idk how is working but its working. so, dinna touch it.
     retsu = 0;
@@ -77,10 +77,6 @@ kara kaku(teisu moji *bun) {
                 retsu = 0;
                 gyou++;
             }
-        }
-
-        moshi (gyou >= VGA_TAKASA - 1) {
-            gamen_okuru();
         }
         i++;
     }

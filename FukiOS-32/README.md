@@ -5,4 +5,4 @@
 bura nasıl site amk?
 öğrendim la
 
-asdasd
+r40e ile sl410'da test ettim; calisiyor /dec 20 2026

@@ -64,7 +64,7 @@ kara kenban(kara) {
             harf = kii_henkan(kod);
             moshi (harf == '\n') {
                 satir[uzunluk] = '\0';
-                kaku("fukios> ");
+                kaku("fukios:");
                 kaku(satir);
                 kaku("\n");
 
