@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Phobos (github: tengai-fuki)
+
 #torikomu <shiki.fph>
 #torikomu <gamen.fph>
 #torikomu <kenban.fph>
@@ -52,6 +55,16 @@ kara meirei_jikkou(teisu moji *bun) {
 
     soreigai moshi (hajime(bun, "miram ")) {
         shiki_miru(bun + 5);
+    }
+
+    soreigai moshi (onaji(bun, "hebi")){
+        shiki_hebi("");
+    }
+
+    soreigai moshi (onaji(bun, "pi")) {
+        shiki_pi("");
+    } soreigai moshi (hajime(bun, "pi ")) {
+        shiki_pi(bun + 3);
     }
 
     soreigai{

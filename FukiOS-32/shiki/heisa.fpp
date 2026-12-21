@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Phobos (github: tengai-fuki)
+
 #torikomu <shiki.fph>
 
 seiteki kara s_outw(fugonashi mijikai port, fugonashi mijikai atai) {
