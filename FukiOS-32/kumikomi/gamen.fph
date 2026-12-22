@@ -13,6 +13,7 @@ katateigi fugonashi mijikai  u16;
 
 __attribute__((weak)) u8 genzai_iro = 0x0D;
 u8 ireru(u16 kuchi);
+kara obi_egaku(kara);
 kara gamen_kesu(kara);
 kara gamen_okuru(kara);
 kara hitomoji_kesu(kara);

@@ -2,10 +2,11 @@
 // Copyright (C) 2026 Phobos (github: tengai-fuki)
 
 #torikomu <gamen.fph>
+#torikomu <shiki.fph>
 
 seisu gyou = 0;
 seisu retsu = 0;
-seisu joubu_obi = 0; 
+seisu joubu_obi = 1; 
 
 kara dasu(u16 kuchi, u8 atai){
     __asm__ kihatsu ("outb %%al, %%dx" : : "a"(atai), "d"(kuchi));
@@ -27,21 +28,12 @@ kara shimeshi(seisu masu){
 kara gamen_kesu(kara) {
     u16 kuuhaku = ((u16)genzai_iro << 8) | ' ';
     seisu i;
-    seisu s;
 
     kurikaesu (i = joubu_obi * VGA_HABA; i < VGA_HABA * VGA_TAKASA; i++) {
         VGA[i] = kuuhaku;
     }
 
-    moshi (joubu_obi == 1) {
-        kurikaesu (i = 0; i < VGA_HABA; i += 2) {
-            mado(0, i, 1, 0xD0);
-        }
-
-        kurikaesu (s = 79; s >= 0; s -= 2) {
-            mado(0, s, 1, 0x10); //this is top bar. even c is japanese, why am i speaking enlgish? dinna question me
-        }
-    }
+    obi_egaku();
 
     kaku_ichi(VGA_TAKASA - 1, 0, "fukios>", genzai_iro);
 
@@ -124,4 +116,26 @@ kara hitomoji_kesu(kara) {
             shimeshi(gyou * VGA_HABA + retsu);
         }
     }
+}
+
+kara obi_egaku(kara){
+    moshi(joubu_obi != 1)
+    modoru;
+
+    seisu i;
+    seisu s;
+
+    /*kurikaesu (i = 0; i < VGA_HABA; i += 2) {
+        mado(0, i, 1, 0xD0);
+    }
+
+    kurikaesu (s = 79; s >= 0; s -= 2) {
+        mado(0, i, 1, 0x07); //this is top bar. even c is japanese, why am i speaking enlgish? dinna question me
+    }*/
+
+    mado(0, 0, VGA_HABA, 0xD0);
+    kaku_ichi(0, 1, "FukiOS-32", 0x50);
+    moji jikan[9];
+    jikan_moji(jikan);
+    kaku_ichi(0, VGA_HABA - 9, jikan, 0x50);    
 }

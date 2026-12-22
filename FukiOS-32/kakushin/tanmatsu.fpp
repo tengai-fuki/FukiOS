@@ -61,6 +61,10 @@ kara meirei_jikkou(teisu moji *bun) {
         shiki_hebi("");
     }
 
+    soreigai moshi (onaji(bun, "jikan")){
+	hwjikan("");
+    }
+
     soreigai moshi (onaji(bun, "pi")) {
         shiki_pi("");
     } soreigai moshi (hajime(bun, "pi ")) {
